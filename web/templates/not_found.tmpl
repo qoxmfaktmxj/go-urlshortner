@@ -1,0 +1,19 @@
+{{define "not_found"}}
+<!doctype html>
+<html lang="ko">
+<head>
+  {{template "head" .}}
+</head>
+<body>
+  <main class="page">
+    {{template "header" .}}
+    <section class="card not-found-card">
+      <p class="eyebrow">404</p>
+      <h1>요청한 페이지를 찾을 수 없습니다.</h1>
+      <p class="lead">경로: <code>{{.Path}}</code></p>
+      <a class="primary-link" href="/">홈으로 돌아가기</a>
+    </section>
+  </main>
+</body>
+</html>
+{{end}}

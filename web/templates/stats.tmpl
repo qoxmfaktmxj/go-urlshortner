@@ -1,0 +1,74 @@
+{{define "stats"}}
+<!doctype html>
+<html lang="ko">
+<head>
+  {{template "head" .}}
+</head>
+<body>
+  <main class="page">
+    {{template "header" .}}
+
+    <section class="card stats-card">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CLICK ANALYTICS</p>
+          <h1>{{.Stats.Link.Code}} 통계</h1>
+        </div>
+        <a class="ghost-link" href="/">홈으로</a>
+      </div>
+
+      <dl class="meta-grid">
+        <div>
+          <dt>원본 URL</dt>
+          <dd class="break"><a href="{{.Stats.Link.OriginalURL}}" target="_blank" rel="noreferrer">{{.Stats.Link.OriginalURL}}</a></dd>
+        </div>
+        <div>
+          <dt>짧은 링크</dt>
+          <dd><a href="/r/{{.Stats.Link.Code}}" target="_blank" rel="noreferrer">{{shortURL .Stats.Link.Code}}</a></dd>
+        </div>
+        <div>
+          <dt>생성 시각</dt>
+          <dd>{{formatTime .Stats.Link.CreatedAt}}</dd>
+        </div>
+        <div>
+          <dt>총 클릭 수</dt>
+          <dd class="count">{{.Stats.TotalClicks}}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>최근 클릭 이벤트</h2>
+        <p>최대 20개의 최신 기록을 보여줍니다.</p>
+      </div>
+
+      {{if .Stats.RecentClicks}}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>시각</th>
+              <th>Referer</th>
+              <th>User-Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Stats.RecentClicks}}
+            <tr>
+              <td>{{formatTime .ClickedAt}}</td>
+              <td class="break">{{if .Referer}}{{.Referer}}{{else}}-{{end}}</td>
+              <td class="break">{{if .UserAgent}}{{.UserAgent}}{{else}}-{{end}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <p class="empty">아직 클릭 기록이 없습니다. 짧은 링크를 열면 바로 이 목록에 쌓입니다.</p>
+      {{end}}
+    </section>
+  </main>
+</body>
+</html>
+{{end}}
